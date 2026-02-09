@@ -1,0 +1,66 @@
+.wcWrap {
+  position: relative;
+  width: 100%;
+
+  /* 1920x1268 느낌 = 넉넉한 세로, 하지만 픽셀 고정 X */
+  min-height: 100vh;
+
+  /* 기존 SectionTitle이 자체 배경을 갖고 있을 수도 있어서,
+     여기선 레이아웃 컨테이너 역할 + 안전 배경만 */
+  background: #f3f3f3;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  padding: clamp(2rem, 6vw, 6rem) 0;
+}
+
+/* 중앙: 컴포넌트 영역 폭 제어 */
+.wcCenter {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ✅ 좌측 하단 sun */
+.wcSun {
+  position: absolute;
+  left: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(1rem, 3vw, 3rem);
+
+  width: clamp(8rem, 18vw, 16rem);
+  height: auto;
+
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ✅ 우측 상단 cloud-green */
+.wcCloudGreen {
+  position: absolute;
+  right: clamp(0.75rem, 2.5vw, 2.5rem);
+  top: clamp(1rem, 4vw, 4.5rem);
+
+  width: clamp(14rem, 28vw, 26rem);
+  height: auto;
+
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 화면이 많이 줄어들면 장식이 콘텐츠를 침범하지 않게 살짝 숨김/축소 */
+@media (max-width: 48rem) {
+  .wcCloudGreen {
+    width: clamp(10rem, 34vw, 16rem);
+    top: clamp(0.5rem, 3vw, 2rem);
+    opacity: 0.95;
+  }
+
+  .wcSun {
+    width: clamp(6.5rem, 28vw, 12rem);
+    opacity: 0.95;
+  }
+}
